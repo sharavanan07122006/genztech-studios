@@ -24,7 +24,9 @@ import { projectsData as initialProjectsData } from "../data/projectsData";
 
 const AUTH_STORAGE_KEY = "genztech_admin_authenticated";
 const TEAM_DRAFT_KEY = "genztech_admin_team_draft";
+const TEAM_SOURCE_HASH_KEY = "genztech_admin_team_source_hash";
 const PROJECTS_DRAFT_KEY = "genztech_admin_projects_draft";
+const PROJECTS_SOURCE_HASH_KEY = "genztech_admin_projects_source_hash";
 
 const emptyMemberForm = {
   id: null,
@@ -67,21 +69,40 @@ function AdminDashboard() {
   // Active Admin Tab: "team" | "projects" | "export"
   const [activeTab, setActiveTab] = useState("team");
 
-  // Admin-only Team State (persisted in localStorage)
+  const currentTeamSourceHash = JSON.stringify(initialTeamMembers);
+  const currentProjectsSourceHash = JSON.stringify(initialProjectsData);
+
+  // Sync automatically if teamData.js was edited in code
   const [teamList, setTeamList] = useState(() => {
     try {
-      const saved = localStorage.getItem(TEAM_DRAFT_KEY);
-      return saved ? JSON.parse(saved) : initialTeamMembers;
+      const savedHash = localStorage.getItem(TEAM_SOURCE_HASH_KEY);
+      const savedDraft = localStorage.getItem(TEAM_DRAFT_KEY);
+
+      if (savedHash === currentTeamSourceHash && savedDraft) {
+        return JSON.parse(savedDraft);
+      }
+
+      localStorage.setItem(TEAM_SOURCE_HASH_KEY, currentTeamSourceHash);
+      localStorage.setItem(TEAM_DRAFT_KEY, currentTeamSourceHash);
+      return initialTeamMembers;
     } catch {
       return initialTeamMembers;
     }
   });
 
-  // Admin-only Projects State (persisted in localStorage)
+  // Sync automatically if projectsData.js was edited in code
   const [projectList, setProjectList] = useState(() => {
     try {
-      const saved = localStorage.getItem(PROJECTS_DRAFT_KEY);
-      return saved ? JSON.parse(saved) : initialProjectsData;
+      const savedHash = localStorage.getItem(PROJECTS_SOURCE_HASH_KEY);
+      const savedDraft = localStorage.getItem(PROJECTS_DRAFT_KEY);
+
+      if (savedHash === currentProjectsSourceHash && savedDraft) {
+        return JSON.parse(savedDraft);
+      }
+
+      localStorage.setItem(PROJECTS_SOURCE_HASH_KEY, currentProjectsSourceHash);
+      localStorage.setItem(PROJECTS_DRAFT_KEY, currentProjectsSourceHash);
+      return initialProjectsData;
     } catch {
       return initialProjectsData;
     }
