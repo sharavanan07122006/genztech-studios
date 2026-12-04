@@ -494,7 +494,7 @@ function Contact() {
                 </p>
 
                 <p className="text-white font-medium">
-                  Tirumanagalam, Madurai, Tamil Nadu
+                  Kongunadu College of Engineering & Technology, Trichy.
                 </p>
               </div>
             </div>

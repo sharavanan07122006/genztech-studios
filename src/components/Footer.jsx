@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import {
   FaWhatsapp,
   FaEnvelope,
@@ -10,109 +11,62 @@ function Footer() {
   const currentYear = new Date().getFullYear();
 
   const quickLinks = [
-    { name: "Home", path: "#" },
-    { name: "Services", path: "#services" },
-    { name: "Features", path: "#features" },
-    { name: "Expertise", path: "#portfolio" },
-    { name: "About", path: "#about" },
-    { name: "Pricing", path: "#pricing" },
+    { name: "Home", path: "#home" },
+    { name: "About Us", path: "#about" },
+    { name: "What We Explore", path: "#explore" },
+    { name: "Our Projects", path: "#projects" },
+    { name: "Our Team", path: "#team" },
+    { name: "Our Journey", path: "#journey" },
     { name: "Contact", path: "#contact" },
   ];
 
-  const services = [
-    "Web Development",
+  const domains = [
+    "Full Stack & Web Development",
     "Mobile Development",
-    "AI & GenAI",
+    "AI & Intelligent Systems",
+    "Data Analytics & Science",
+    "Cloud & DevOps",
     "UI/UX Design",
-    "Custom Software",
   ];
 
   return (
-    <footer className="bg-slate-950 border-t border-white/10 relative">
-      {/* =========================
-          MAIN FOOTER
-      ========================== */}
-
+    <footer className="bg-[#050A1B] border-t border-white/10 text-white">
       <div className="max-w-7xl mx-auto px-5 sm:px-6 pt-16 pb-10">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-12">
-
-          {/* =========================
-              COMPANY
-          ========================== */}
-
+          {/* Team Identity */}
           <div className="sm:col-span-2 lg:col-span-1">
-
-            {/* Logo */}
-
-            <a
-              href="#"
-              className="flex items-center gap-3 mb-6"
-            >
-              <div
-                className="
-                  w-11
-                  h-11
-                  rounded-full
-                  bg-gradient-to-r
-                  from-cyan-500
-                  to-purple-600
-                  flex
-                  items-center
-                  justify-center
-                  text-white
-                  font-bold
-                  text-xl
-                  shrink-0
-                "
-              >
-                G
+            <a href="#home" className="flex items-center gap-3 mb-5">
+              <div className="w-10 h-10 shrink-0">
+                <img
+                  src="/logo.png"
+                  alt="GenZTech Studios Logo"
+                  className="w-full h-full object-contain"
+                />
               </div>
 
-              <span className="text-xl sm:text-2xl font-bold text-white">
+              <span className="text-xl font-bold text-white">
                 GenZTech Studios
               </span>
             </a>
 
-            <p
-              className="
-                text-gray-400
-                text-sm
-                leading-relaxed
-                max-w-sm
-                mb-6
-              "
-            >
-              Building modern websites, mobile applications,
-              AI-powered solutions and digital experiences for
-              startups and growing businesses.
+            <p className="text-cyan-400 text-xs font-semibold uppercase tracking-wider mb-3">
+              We Learn. We Build. We Grow Together.
+            </p>
+
+            <p className="text-gray-400 text-sm leading-relaxed max-w-sm mb-6">
+              An engineering student technology team collaborating on practical
+              projects, exploring modern stacks, and growing technical skills
+              together.
             </p>
 
             {/* Social Links */}
-
             <div className="flex items-center gap-3">
-
               <a
-                href="https://https://github.com/sharavanan07122006"
+                href="https://github.com/sharavanan07122006"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="GitHub"
-                className="
-                  w-10
-                  h-10
-                  rounded-full
-                  bg-white/5
-                  border
-                  border-white/10
-                  flex
-                  items-center
-                  justify-center
-                  text-gray-400
-                  hover:text-white
-                  hover:border-cyan-500
-                  hover:bg-cyan-500/10
-                  transition
-                  duration-300
-                "
+                className="w-10 h-10 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center text-gray-300 hover:text-white hover:border-cyan-400/50 transition-colors"
               >
                 <FaGithub />
               </a>
@@ -122,23 +76,7 @@ function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="LinkedIn"
-                className="
-                  w-10
-                  h-10
-                  rounded-full
-                  bg-white/5
-                  border
-                  border-white/10
-                  flex
-                  items-center
-                  justify-center
-                  text-gray-400
-                  hover:text-cyan-400
-                  hover:border-cyan-500
-                  hover:bg-cyan-500/10
-                  transition
-                  duration-300
-                "
+                className="w-10 h-10 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center text-gray-300 hover:text-cyan-400 hover:border-cyan-400/50 transition-colors"
               >
                 <FaLinkedinIn />
               </a>
@@ -148,23 +86,7 @@ function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="WhatsApp"
-                className="
-                  w-10
-                  h-10
-                  rounded-full
-                  bg-white/5
-                  border
-                  border-white/10
-                  flex
-                  items-center
-                  justify-center
-                  text-gray-400
-                  hover:text-green-400
-                  hover:border-green-500
-                  hover:bg-green-500/10
-                  transition
-                  duration-300
-                "
+                className="w-10 h-10 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center text-gray-300 hover:text-green-400 hover:border-green-400/50 transition-colors"
               >
                 <FaWhatsapp />
               </a>
@@ -172,265 +94,124 @@ function Footer() {
               <a
                 href="mailto:genztechstudios028@gmail.com"
                 aria-label="Email"
-                className="
-                  w-10
-                  h-10
-                  rounded-full
-                  bg-white/5
-                  border
-                  border-white/10
-                  flex
-                  items-center
-                  justify-center
-                  text-gray-400
-                  hover:text-cyan-400
-                  hover:border-cyan-500
-                  hover:bg-cyan-500/10
-                  transition
-                  duration-300
-                "
+                className="w-10 h-10 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center text-gray-300 hover:text-cyan-400 hover:border-cyan-400/50 transition-colors"
               >
                 <FaEnvelope />
               </a>
-
             </div>
           </div>
 
-          {/* =========================
-              QUICK LINKS
-          ========================== */}
-
+          {/* Navigation */}
           <div>
-            <h3 className="text-white font-semibold text-lg mb-5">
-              Quick Links
+            <h3 className="text-white font-semibold text-base mb-5">
+              Navigation
             </h3>
 
             <ul className="space-y-3">
-
-              {quickLinks.map((link, index) => (
-                <li key={index}>
+              {quickLinks.map((link) => (
+                <li key={link.name}>
                   <a
                     href={link.path}
-                    className="
-                      text-gray-400
-                      text-sm
-                      hover:text-cyan-400
-                      transition
-                      duration-300
-                    "
+                    className="text-gray-400 text-sm hover:text-cyan-400 transition-colors"
                   >
                     {link.name}
                   </a>
                 </li>
               ))}
-
             </ul>
           </div>
 
-          {/* =========================
-              SERVICES
-          ========================== */}
-
+          {/* Focus Domains */}
           <div>
-            <h3 className="text-white font-semibold text-lg mb-5">
-              Services
+            <h3 className="text-white font-semibold text-base mb-5">
+              What We Explore
             </h3>
 
             <ul className="space-y-3">
-
-              {services.map((service, index) => (
-                <li key={index}>
+              {domains.map((domain) => (
+                <li key={domain}>
                   <a
-                    href="#services"
-                    className="
-                      text-gray-400
-                      text-sm
-                      hover:text-cyan-400
-                      transition
-                      duration-300
-                    "
+                    href="#explore"
+                    className="text-gray-400 text-sm hover:text-cyan-400 transition-colors"
                   >
-                    {service}
+                    {domain}
                   </a>
                 </li>
               ))}
-
             </ul>
           </div>
 
-          {/* =========================
-              CONTACT
-          ========================== */}
-
+          {/* Connect */}
           <div>
-            <h3 className="text-white font-semibold text-lg mb-5">
-              Get In Touch
+            <h3 className="text-white font-semibold text-base mb-5">
+              Connect With Us
             </h3>
 
             <div className="space-y-4">
-
-              {/* Email */}
-
               <a
                 href="mailto:genztechstudios028@gmail.com"
-                className="
-                  flex
-                  items-start
-                  gap-3
-                  group
-                "
+                className="flex items-start gap-3 group"
               >
                 <FaEnvelope className="text-cyan-400 mt-1 shrink-0" />
-
-                <span
-                  className="
-                    text-gray-400
-                    text-sm
-                    break-all
-                    group-hover:text-cyan-400
-                    transition
-                  "
-                >
+                <span className="text-gray-400 text-sm break-all group-hover:text-cyan-400 transition-colors">
                   genztechstudios028@gmail.com
                 </span>
               </a>
-
-              {/* WhatsApp */}
 
               <a
                 href="https://wa.me/917339172590"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="
-                  flex
-                  items-center
-                  gap-3
-                  group
-                "
+                className="flex items-center gap-3 group"
               >
                 <FaWhatsapp className="text-green-400 shrink-0" />
-
-                <span
-                  className="
-                    text-gray-400
-                    text-sm
-                    group-hover:text-green-400
-                    transition
-                  "
-                >
+                <span className="text-gray-400 text-sm group-hover:text-green-400 transition-colors">
                   +91 73391 72590
                 </span>
               </a>
 
-              {/* CTA */}
-
               <a
                 href="#contact"
-                className="
-                  inline-flex
-                  items-center
-                  justify-center
-                  mt-3
-                  px-6
-                  py-3
-                  rounded-full
-                  bg-gradient-to-r
-                  from-cyan-500
-                  to-purple-600
-                  text-white
-                  text-sm
-                  font-semibold
-                  hover:scale-105
-                  transition
-                  duration-300
-                "
+                className="inline-flex items-center justify-center mt-2 px-5 py-2.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-sm font-semibold transition-colors"
               >
-                Start a Project
+                Collaborate With Us
               </a>
-
             </div>
           </div>
-
         </div>
 
-        {/* =========================
-            DIVIDER
-        ========================== */}
-
+        {/* Bottom Bar */}
         <div className="border-t border-white/10 mt-14 pt-7">
-
-          <div
-            className="
-              flex
-              flex-col
-              md:flex-row
-              items-center
-              justify-between
-              gap-5
-            "
-          >
-
-            {/* Copyright */}
-
+          <div className="flex flex-col md:flex-row items-center justify-between gap-5">
             <p className="text-gray-500 text-sm text-center md:text-left">
-              © {currentYear} GenZTech Studios. All rights reserved.
+              © {currentYear} GenZTech Studios — Engineering Student Technology
+              Team.
             </p>
 
-            {/* Legal Links */}
-
             <div className="flex items-center gap-5 text-sm">
-
-              <a
-                href="/privacy"
-                className="
-                  text-gray-500
-                  hover:text-cyan-400
-                  transition
-                "
+              <Link
+                to="/privacy"
+                className="text-gray-400 hover:text-cyan-400 transition-colors"
               >
                 Privacy Policy
-              </a>
+              </Link>
 
-              <a
-                href="/terms"
-                className="
-                  text-gray-500
-                  hover:text-cyan-400
-                  transition
-                "
+              <Link
+                to="/terms"
+                className="text-gray-400 hover:text-cyan-400 transition-colors"
               >
-                Terms & Conditions
-              </a>
-
+                Terms &amp; Conditions
+              </Link>
             </div>
 
-            {/* Back To Top */}
-
             <a
-              href="#"
+              href="#home"
               aria-label="Back to top"
-              className="
-                w-10
-                h-10
-                rounded-full
-                border
-                border-white/10
-                bg-white/5
-                flex
-                items-center
-                justify-center
-                text-gray-400
-                hover:text-cyan-400
-                hover:border-cyan-500
-                transition
-                duration-300
-              "
+              className="w-10 h-10 rounded-lg border border-white/10 bg-white/5 flex items-center justify-center text-gray-300 hover:text-cyan-400 hover:border-cyan-400/50 transition-colors"
             >
               <FaArrowUp />
             </a>
-
           </div>
-
         </div>
       </div>
     </footer>
